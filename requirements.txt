@@ -1,0 +1,13 @@
+# Core dependency: the Groq backend (and any HTTP work) uses requests.
+requests>=2.28
+
+# Optional: only needed for the direct Gemini API backend in helm/run.py,
+# to verify TLS against an up-to-date CA bundle. Falls back to the system
+# trust store if absent.
+# certifi
+#
+# The Ollama backend uses the Python standard library only (urllib) and needs
+# no extra packages.
+#
+# The experimental Antigravity backend (experimental/) needs macOS + pyobjc
+# (Quartz, Vision). See experimental/README.md.
