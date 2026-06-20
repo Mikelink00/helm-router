@@ -1,5 +1,7 @@
 # Helm
 
+[![CI](https://github.com/Mikelink00/helm-router/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikelink00/helm-router/actions/workflows/ci.yml)
+[![Tests](https://github.com/Mikelink00/helm-router/actions/workflows/ci.yml/badge.svg)](https://github.com/Mikelink00/helm-router/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
@@ -120,6 +122,21 @@ helm/
   paths.py               # configurable, project-agnostic paths
 experimental/            # the Antigravity UI-automation backend (optional, macOS)
 ```
+
+## Testing
+
+The deterministic core — routing decisions, context-size escalation, priority
+overrides, the auto-detection heuristic, diff-review thresholds, the consensus
+agreement score, and the command-safety classifier — is covered by a pytest
+suite that runs with no network access and no API keys.
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest -v
+```
+
+CI runs the suite on every push and pull request across Python 3.10 / 3.11 / 3.12
+(see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ## Why I built this
 
